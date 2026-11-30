@@ -9,7 +9,14 @@ export const revalidate = 86400;
 const BASE = env.NEXT_PUBLIC_APP_URL.replace(/\/$/, "");
 
 /** Pages anyone can read. Sign-in, booking and admin pages are left out. */
-const STATIC: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+/**
+ * Pages worth sending a crawler to.
+ *
+ * A page that sets robots.index = false must not be listed here — the sitemap
+ * would be asking Google to crawl something the page itself tells it to drop.
+ * tests/sitemap.test.ts walks app/ and fails if the two ever disagree.
+ */
+export const STATIC: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "", priority: 1, changeFrequency: "daily" },
   { path: "/destinations", priority: 0.9, changeFrequency: "daily" },
   { path: "/packages", priority: 0.9, changeFrequency: "daily" },
@@ -17,13 +24,11 @@ const STATIC: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/guides", priority: 0.8, changeFrequency: "weekly" },
   { path: "/planner", priority: 0.9, changeFrequency: "weekly" },
   { path: "/journal", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/plan", priority: 0.7, changeFrequency: "weekly" },
   { path: "/permits", priority: 0.7, changeFrequency: "monthly" },
   { path: "/share", priority: 0.6, changeFrequency: "monthly" },
   { path: "/become-a-host", priority: 0.6, changeFrequency: "monthly" },
   // The Bangla version is where hosts actually come from.
   { path: "/become-a-host?lang=bn", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/become-a-guide", priority: 0.6, changeFrequency: "monthly" },
   { path: "/about", priority: 0.5, changeFrequency: "monthly" },
   { path: "/safety", priority: 0.5, changeFrequency: "monthly" },
   { path: "/help", priority: 0.4, changeFrequency: "monthly" },
