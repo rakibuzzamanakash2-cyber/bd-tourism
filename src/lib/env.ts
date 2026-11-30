@@ -13,6 +13,24 @@ const optional = z
   .optional()
   .transform((v) => (v && v.trim() !== "" ? v.trim() : undefined));
 
+/**
+ * Where the site lives when NEXT_PUBLIC_APP_URL has not been set.
+ *
+ * Vercel puts the project's production domain in the environment on every
+ * deployment, so use that rather than falling back to localhost. Without
+ * this, an unset NEXT_PUBLIC_APP_URL meant every absolute URL the server
+ * produced in production — the sitemap, canonical tags, metadataBase, the
+ * link in a verification email — pointed at http://localhost:3000.
+ *
+ * Setting NEXT_PUBLIC_APP_URL still wins, and should be set once there is a
+ * custom domain: this fallback only knows the .vercel.app one.
+ */
+export function defaultAppUrl(): string {
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (host) return `https://${host.replace(/^https?:\/\//, "").replace(/\/$/, "")}`;
+  return "http://localhost:3000";
+}
+
 const schema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 
@@ -25,7 +43,7 @@ const schema = z.object({
     .min(16, "AUTH_SECRET is too short; use at least 32 random characters"),
 
   // App
-  NEXT_PUBLIC_APP_URL: z.url().default("http://localhost:3000"),
+  NEXT_PUBLIC_APP_URL: z.url().default(defaultAppUrl()),
 
   // Optional features — each switches on when its keys are present
   AUTH_GOOGLE_ID: optional,
