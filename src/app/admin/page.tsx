@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AdminPageHeader, BookingStatusBadge, StatCard, Table, Td } from "@/components/admin/ui";
 import { describeAction, money, shortDate, timeAgo } from "@/lib/admin-format";
+import { readCronHealth } from "@/lib/cron-health";
 import { db } from "@/lib/db";
 import { needsGuideWhere } from "@/lib/guide-shared";
 import { requireAdmin } from "@/lib/session";
@@ -77,6 +78,7 @@ export default async function AdminOverviewPage() {
   // A count alone hides the thing that matters: the confirmation email promises
   // a price within 24 hours, so a request sitting three days needs to look
   // different from one that arrived five minutes ago.
+  const cron = await readCronHealth(now);
   const quoteDeadline = new Date(now.getTime() - DAY);
   const [quotesToSend, oldestQuote, overdueQuotes] = await Promise.all([
     db.booking.count({ where: { status: "QUOTE_REQUESTED" } }),
@@ -93,6 +95,27 @@ export default async function AdminOverviewPage() {
   return (
     <div>
       <AdminPageHeader title="Overview" description="What needs attention today, and how things are going." />
+
+      {cron.state !== "ok" && (
+        <div className="mb-8 rounded-lg border border-clay-600/30 bg-clay-500/10 p-5">
+          <h2 className="font-display text-lg text-clay-700">
+            {cron.state === "never"
+              ? "The nightly housekeeping has never run"
+              : `The nightly housekeeping last ran ${cron.hoursSince} hours ago`}
+          </h2>
+          <p className="mt-2 text-sm text-clay-700">
+            It expires unpaid bookings, chases unanswered trips, asks for reviews, and deletes passport numbers 90 days
+            after a trip ends. None of that is happening.
+            {cron.state === "never" && (
+              <>
+                {" "}
+                The job refuses to run until <strong>CRON_SECRET</strong> is set in the Vercel project, so set that
+                first.
+              </>
+            )}
+          </p>
+        </div>
+      )}
 
       <h2 className="mb-3 font-sans text-xs uppercase tracking-wider text-ink-mute">Needs attention</h2>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
