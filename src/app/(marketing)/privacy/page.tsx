@@ -61,6 +61,13 @@ export default function PrivacyPage() {
           ],
         },
         {
+          heading: "Measuring how the site is used",
+          paragraphs: [
+            "We count page views so we can see which parts of the site people find useful. It sets no cookie, gives you no identifier that follows you between sites, and tells us nothing about you as a person — only that a page was opened, roughly where in the world from, and what sort of device.",
+            "The counting is done by our hosting provider, Vercel, on this domain. Nothing about your visit is sent to an advertising network, and we don't sell or share any of it.",
+          ],
+        },
+        {
           heading: "How long we keep it",
           paragraphs: [
             "Passport numbers are deleted automatically 90 days after your trip ends; we keep only the last four digits.",

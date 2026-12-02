@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { SessionProvider } from "next-auth/react";
 import { Toaster } from "sonner";
 import { auth } from "@/auth";
@@ -73,6 +74,11 @@ export default async function RootLayout({
           {children}
           <Toaster position="bottom-right" richColors />
         </SessionProvider>
+        {/* Page-view counts only: no cookies, no cross-site identifier, and the
+            script and the beacon are both same-origin, so nothing about a
+            visitor leaves this domain. Same reasoning as self-hosting the
+            fonts above. */}
+        <Analytics />
       </body>
     </html>
   );
