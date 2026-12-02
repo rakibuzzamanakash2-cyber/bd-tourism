@@ -7,6 +7,7 @@ import { remindUnansweredTrips } from "@/lib/guide-reminders";
 import { remindHostsOfArrivals } from "@/lib/homestays";
 import { requestReviews } from "@/lib/reviews";
 import { migrateLegacyTravelerData, purgeOldPassports } from "@/lib/travelers";
+import { recordDailyRun } from "@/lib/cron-health";
 
 // Daily housekeeping, called by Vercel Cron (see vercel.json). Vercel sends
 // "Authorization: Bearer <CRON_SECRET>" when CRON_SECRET is set in the project.
@@ -37,5 +38,8 @@ export async function GET(req: NextRequest) {
     }
   }
   const failed = Object.values(results).includes("failed");
+  // Leave a mark either way, so the admin dashboard can tell "ran, something
+  // broke" (the breakage is in Admin > Errors) from "never ran at all".
+  await recordDailyRun();
   return NextResponse.json({ ok: !failed, ...results }, { status: failed ? 500 : 200 });
 }
