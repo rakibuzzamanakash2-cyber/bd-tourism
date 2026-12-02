@@ -65,5 +65,9 @@
     "tsx": "^4.23.8",
     "typescript": "^5",
     "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.0.7",
+    "effect": "^3.22.1"
   }
 }
