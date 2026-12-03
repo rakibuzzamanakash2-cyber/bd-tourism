@@ -18,8 +18,12 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { pinSslMode } from "../src/lib/db-url";
 
 const email = process.argv[2]?.trim().toLowerCase();
+// Optional day rate in taka: npm run db:make:guide -- you@example.com 1500
+const rateArg = process.argv[3]?.replace(/[^0-9]/g, "");
+const dayRate = rateArg ? Number(rateArg) : null;
+
 if (!email) {
-  console.error("Usage: npm run db:make:guide -- you@example.com");
+  console.error("Usage: npm run db:make:guide -- you@example.com [dayRateBDT]");
   process.exit(1);
 }
 
@@ -63,9 +67,31 @@ async function main() {
       isActive: true,
       isListed: true,
     },
-    // Don't overwrite a bio or rate that has since been edited in admin.
-    update: { isActive: true, isListed: true },
+    // Don't overwrite a bio that has since been edited in admin; the rate is
+    // only touched when one was passed on the command line.
+    update: { isActive: true, isListed: true, ...(dayRate !== null && { dayRateBDT: dayRate }) },
   });
+
+  if (dayRate !== null && profile.dayRateBDT !== dayRate) {
+    await db.guideProfile.update({ where: { id: profile.id }, data: { dayRateBDT: dayRate } });
+    profile.dayRateBDT = dayRate;
+  }
+
+  // A guide with no regions is matched to no trips, which makes the listing
+  // useless. With none set, offer everywhere and let them narrow it in admin.
+  const linked = await db.guideProfile.findUnique({
+    where: { id: profile.id },
+    select: { regions: { select: { id: true } } },
+  });
+  let regionsAdded = 0;
+  if (linked && linked.regions.length === 0) {
+    const all = await db.region.findMany({ select: { id: true } });
+    await db.guideProfile.update({
+      where: { id: profile.id },
+      data: { regions: { connect: all.map((r) => ({ id: r.id })) } },
+    });
+    regionsAdded = all.length;
+  }
 
   if (user.role !== "GUIDE" && user.role !== "ADMIN") {
     await db.user.update({ where: { id: user.id }, data: { role: "GUIDE" } });
@@ -76,10 +102,11 @@ async function main() {
 
   console.log(`${existing ? "Updated" : "Created"} guide profile for ${displayName}`);
   console.log(`  /guides/${profile.slug}`);
+  console.log(`  day rate: ${profile.dayRateBDT ? `BDT ${profile.dayRateBDT}` : "not set"}`);
+  if (regionsAdded) console.log(`  regions: all ${regionsAdded} connected — narrow them in Admin > Guides`);
   console.log(`  role: ${user.role === "ADMIN" ? "ADMIN (left as is)" : "GUIDE"}`);
   if (!existing) {
-    console.log("\nFill in your bio, day rate, phone, languages and regions in Admin > Guides.");
-    console.log("Day rate is 0 until you set it.");
+    console.log("\nStill worth setting in Admin > Guides: your bio, phone, and a photo.");
   }
 }
 
