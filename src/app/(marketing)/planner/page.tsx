@@ -19,7 +19,24 @@ export default async function PlannerPage({ searchParams }: Props) {
   const sp = await searchParams;
   const [districts, rates, settings] = await Promise.all([
     db.district.findMany({
-      select: { slug: true, name: true, division: true, costMultiplier: true, permitRequired: true },
+      select: {
+        slug: true,
+        name: true,
+        division: true,
+        costMultiplier: true,
+        permitRequired: true,
+        latitude: true,
+        longitude: true,
+        knownFor: true,
+        // The sub-areas, so picking a district can show what is actually in
+        // it. All 64 districts' places together are about 13 KB of name and
+        // kind, which is cheaper than a round trip per district.
+        places: {
+          where: { isPublished: true },
+          orderBy: [{ order: "asc" }, { name: "asc" }],
+          select: { slug: true, name: true, kind: true, tip: true },
+        },
+      },
       orderBy: { name: "asc" },
     }),
     db.costRate.findMany({ where: { isActive: true }, orderBy: [{ kind: "asc" }, { sortOrder: "asc" }] }),

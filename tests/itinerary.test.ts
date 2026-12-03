@@ -4,9 +4,12 @@ import {
   MAX_DAYS,
   buildItinerary,
   connectingDistricts,
+  dayShare,
   daysItFills,
   kmFromDhaka,
   minimumDays,
+  pricePlaces,
+  shareLabel,
   weightOf,
 } from "@/lib/itinerary";
 
@@ -150,6 +153,47 @@ describe("buildItinerary", () => {
   it("clamps a silly length rather than throwing", () => {
     expect(buildItinerary([place("A")], 0, near).days).toHaveLength(1);
     expect(buildItinerary([place("A")], 99, near).extendDays).toBe(MAX_DAYS - 1);
+  });
+});
+
+describe("dayShare and shareLabel", () => {
+  it("prices a stop by how much of the day it takes", () => {
+    expect(dayShare("NATURE")).toBeCloseTo(0.5);
+    expect(dayShare("SIGHT")).toBeCloseTo(1 / 3);
+    expect(dayShare("FOOD")).toBeLessThan(dayShare("SIGHT"));
+  });
+
+  it("describes the time in words rather than a false precision", () => {
+    expect(shareLabel("NATURE")).toBe("half a day");
+    expect(shareLabel("SIGHT")).toBe("a couple of hours");
+    expect(shareLabel("RELIGIOUS")).toBe("an hour or two");
+    expect(shareLabel("FOOD")).toBe("a quick stop");
+  });
+});
+
+describe("pricePlaces", () => {
+  const places = [place("Swamp", "NATURE"), place("Fort", "SIGHT"), place("Sweet shop", "FOOD")];
+
+  it("splits a day rate across stops by what each one takes", () => {
+    const priced = pricePlaces(places, 12000);
+    expect(priced.map((p) => p.amount)).toEqual([6000, 4000, 2000]);
+    expect(priced[0].takes).toBe("half a day");
+  });
+
+  it("says nothing about money when the day rate is unknown", () => {
+    const priced = pricePlaces(places, null);
+    expect(priced.every((p) => p.amount === 0)).toBe(true);
+    // The time estimate does not depend on rates, so it survives.
+    expect(priced[0].takes).toBe("half a day");
+  });
+
+  it("keeps every place, in order", () => {
+    expect(pricePlaces(places, 9000).map((p) => p.name)).toEqual(["Swamp", "Fort", "Sweet shop"]);
+    expect(pricePlaces([], 9000)).toEqual([]);
+  });
+
+  it("rounds to something a person would say", () => {
+    for (const p of pricePlaces(places, 7777)) expect(p.amount % 50).toBe(0);
   });
 });
 

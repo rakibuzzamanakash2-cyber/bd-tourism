@@ -46,6 +46,46 @@ export type PlaceLike = {
 };
 
 /**
+ * How much of a day a stop eats, as a fraction.
+ *
+ * This is the only honest basis we have for pricing a single place. There is
+ * no entry fee anywhere in the data — `goodToKnow` is free text a human
+ * wrote, and not one of the 319 places states a number we could read — so a
+ * figure per place can only mean "what this much of your day costs here",
+ * which is what it's labelled as on screen. A made-up ticket price would be
+ * worse than none.
+ */
+export const dayShare = (kind: string) => weightOf(kind) / DAY_SLOTS;
+
+/** How long a stop takes, in words. Paired with the money, never alone. */
+export function shareLabel(kind: string): string {
+  const share = dayShare(kind);
+  if (share >= 0.45) return "half a day";
+  if (share >= 0.3) return "a couple of hours";
+  if (share >= 0.2) return "an hour or two";
+  return "a quick stop";
+}
+
+export type PricedPlace = PlaceLike & { share: number; takes: string; amount: number };
+
+/**
+ * Each place with what that slice of the day costs, given the district's own
+ * day rate at whatever level the traveller picked.
+ *
+ * `perDayBdt` comes from the same cost rules as everywhere else, so when the
+ * rates behind it haven't been checked the caller passes null and these come
+ * back without money attached rather than with a guess.
+ */
+export function pricePlaces(places: PlaceLike[], perDayBdt: number | null): PricedPlace[] {
+  return places.map((p) => ({
+    ...p,
+    share: dayShare(p.kind),
+    takes: shareLabel(p.kind),
+    amount: perDayBdt === null ? 0 : Math.round((perDayBdt * dayShare(p.kind)) / 50) * 50,
+  }));
+}
+
+/**
  * The shortest trip that isn't a lie, given how far the district is.
  *
  * Distance stands in for travel time here on purpose: `travelTime` on the
