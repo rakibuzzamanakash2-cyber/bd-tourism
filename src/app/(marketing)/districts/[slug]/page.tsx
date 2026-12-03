@@ -18,6 +18,7 @@ import { PlaceCard } from "@/components/districts/place-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbLd, districtLd } from "@/lib/structured-data";
 import { PlanYourVisit } from "@/components/districts/plan-your-visit";
+import { DayByDay } from "@/components/districts/day-by-day";
 import { readSettings } from "@/lib/settings";
 import { TravelerPhotos } from "@/components/traveler-photos/traveler-photos";
 import { approvedPhotosForDistrict } from "@/lib/traveler-photos";
@@ -216,6 +217,8 @@ export default async function DistrictPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <DayByDay d={d} places={d.places} />
 
       <PlanYourVisit d={d} costs={{ rates, ...settings }} />
 

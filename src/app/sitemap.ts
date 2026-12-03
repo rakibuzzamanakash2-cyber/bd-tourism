@@ -65,6 +65,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...STATIC.map((s) => entry(s.path, now, s.priority, s.changeFrequency)),
     ...districts.map((d) => entry(`/districts/${d.slug}`, d.updatedAt, 0.8, "weekly" as const)),
+    // One per district, not one per length: ?days= is the same page, and the
+    // itinerary pages all point their canonical at this bare URL.
+    ...districts.map((d) => entry(`/districts/${d.slug}/itinerary`, d.updatedAt, 0.7, "weekly" as const)),
     ...places.map((p) => entry(`/districts/${p.district.slug}/${p.slug}`, p.updatedAt, 0.7, "weekly" as const)),
     ...destinations.map((d) => entry(`/destinations/${d.slug}`, d.updatedAt, 0.8, "weekly" as const)),
     ...packages.map((p) => entry(`/packages/${p.slug}`, p.updatedAt, 0.9, "weekly" as const)),
