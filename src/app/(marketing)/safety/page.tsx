@@ -24,7 +24,7 @@ export default function SafetyPage() {
         {
           heading: "Before you go",
           bullets: [
-            "Get travel insurance that covers medical care and evacuation.",
+            "Get travel insurance that covers medical care and evacuation. If your trip includes the hill tracts, check that it still covers you there — some governments advise against travel to that region, and policies can exclude it.",
             "Check with a travel clinic about vaccinations and malaria advice, especially for the hill tracts.",
             "Add an emergency contact to your profile so we know who to call.",
             "Carry your passport (and a photocopy) in restricted areas — checkpoints will ask for it.",

@@ -66,6 +66,10 @@ const faqs = [
     a: "Applications are almost never denied for foreign tourists on standard itineraries. If yours is, we refund our processing fee and rework the trip with you around unrestricted regions.",
   },
   {
+    q: "What do foreign governments say about travelling here?",
+    a: "Some advise against it. At the time of writing the US State Department places the Chittagong Hill Tracts — Rangamati, Khagrachhari and Bandarban — in its highest category, and other governments post similar warnings from time to time. Advisories change, and they often read more severely than conditions on the ground feel, so check your own government's current advice rather than ours. The practical part matters more than the wording: many travel insurance policies are void in an area your government advises against, so confirm with your insurer that you are covered before you book.",
+  },
+  {
     q: "Do children need permits?",
     a: "Yes — anyone whose passport isn't Bangladeshi needs one, regardless of age. The permit fee is sometimes waived or reduced for minors, and we'll flag that at booking.",
   },
