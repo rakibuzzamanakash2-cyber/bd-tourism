@@ -38,7 +38,8 @@ export default async function GuideProfilePage({ params }: Props) {
   const { slug } = await params;
   const [guide, session] = await Promise.all([load(slug), auth()]);
   if (!guide) notFound();
-  const isPublic = guide.isActive && guide.isListed && guide.user.role === "GUIDE";
+  // Must agree with publicGuideWhere, or the listing and the page disagree.
+  const isPublic = guide.isActive && guide.isListed && (guide.user.role === "GUIDE" || guide.user.role === "ADMIN");
   const isOwner = session?.user?.id === guide.userId;
   const isAdmin = session?.user?.role === "ADMIN";
   // Hidden profiles are only visible to the guide themselves and the team

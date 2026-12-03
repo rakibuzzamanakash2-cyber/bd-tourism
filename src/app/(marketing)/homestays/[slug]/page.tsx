@@ -43,7 +43,8 @@ export default async function HomestayPage({ params, searchParams }: Props) {
     include: { region: true, host: { select: { name: true, role: true } } },
   });
   if (!h) notFound();
-  const isPublic = h.isActive && h.isListed && h.host.role === "HOST";
+  // Must agree with publicHomestayWhere.
+  const isPublic = h.isActive && h.isListed && (h.host.role === "HOST" || h.host.role === "ADMIN");
   const isOwner = session?.user?.id === h.hostId;
   if (!isPublic && !isOwner && session?.user?.role !== "ADMIN") notFound();
 
