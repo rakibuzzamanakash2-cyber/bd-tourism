@@ -2,6 +2,8 @@
 
 import { DeltaMark } from "@/components/brand/delta-mark";
 import Link from "next/link";
+import { Search } from "lucide-react";
+import { SearchField } from "@/components/search/search-field";
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { LogOut, Menu, ShieldCheck, User } from "lucide-react";
@@ -147,6 +149,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-4 lg:flex">
+          <Link
+            href="/search"
+            aria-label="Search"
+            title="Search"
+            className="text-ink-soft transition-colors hover:text-forest-800"
+          >
+            <Search aria-hidden="true" className="size-5" />
+          </Link>
           {isAuthed ? (
             <UserMenu />
           ) : (
@@ -184,7 +194,10 @@ export function SiteHeader() {
               <SheetTitle className="px-6 pt-6 font-display text-3xl">
                 Menu
               </SheetTitle>
-              <nav className="mt-8 flex flex-col gap-1 px-6">
+              <div className="mt-6 px-6">
+                <SearchField compact />
+              </div>
+              <nav className="mt-6 flex flex-col gap-1 px-6">
                 {nav.map((item) => (
                   <Link
                     key={item.href}
