@@ -211,7 +211,7 @@ const DISTRICTS: Practical[] = [
     slug: "khagrachhari",
     travelTime: "Around 8 to 9 hours by bus from Dhaka, or 3 to 4 hours from Chattogram.",
     bestMonths: "October to March, while the hill roads are dry.",
-    whereToStay: "Khagrachhari town, or Sajek, which is reached from here though it sits in Rangamati district.",
+    whereToStay: "Khagrachhari town. Sajek sits in Rangamati district but the road in comes from here — about 70 km through Dighinala, 3 to 4 hours by chander gari jeep, and no ordinary car will manage it.",
     moneyNotes: "Cash. ATMs stop at the town and the hills are cash only.",
   },
   {
@@ -308,7 +308,7 @@ const DISTRICTS: Practical[] = [
   {
     slug: "jashore",
     travelTime: "Around 5 hours by road from Dhaka since the Padma Bridge, or 45 minutes by air.",
-    bestMonths: "December to February, which is also when the flower fields at Gadkhali are in full bloom.",
+    bestMonths: "December to April, which is the flower season at Gadkhali. The fields and the wholesale market are busiest in the days before 14 and 21 February.",
     whereToStay: "Jashore town, or Benapole if you are crossing to India.",
     moneyNotes: "ATMs and cards in town; money changers near the border.",
   },
@@ -469,7 +469,7 @@ const DISTRICTS: Practical[] = [
   {
     slug: "kushtia",
     travelTime: "About 6 hours from Dhaka via the Padma Bridge.",
-    bestMonths: "November to February. Lalon's death anniversary in October brings the shrine alive, and is worth timing for.",
+    bestMonths: "November to February. The shrine at Cheuria is worth timing for, though: Bauls gather for Lalon's death anniversary in mid-October, and again around Dol Purnima in spring.",
     whereToStay: "Kushtia town, near the Lalon shrine.",
     moneyNotes: "ATMs in town; cash at Shilaidaha and the shrine.",
   },
