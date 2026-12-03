@@ -5,6 +5,8 @@
  * should be a deliberate act rather than a side effect of re-running a seed.
  * Re-runnable, and it will not move publishedAt on something already live.
  */
+// Loaded first: tsx does not read .env on its own, unlike next and prisma.
+import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 

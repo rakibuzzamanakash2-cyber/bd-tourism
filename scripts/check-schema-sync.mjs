@@ -9,6 +9,8 @@
  * Deliberately uses only the client, never the schema engine, so it runs
  * anywhere `npm ci` works.
  */
+// Loaded first: tsx does not read .env on its own, unlike next and prisma.
+import "dotenv/config";
 import { PrismaClient, Prisma } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 

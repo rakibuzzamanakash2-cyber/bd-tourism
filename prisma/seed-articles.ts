@@ -9,6 +9,8 @@
  * Safe to run more than once: it updates the article in place by slug and
  * never changes whether it is published.
  */
+// Loaded first: tsx does not read .env on its own, unlike next and prisma.
+import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { parseBodyText } from "../src/lib/articles";

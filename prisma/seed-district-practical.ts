@@ -7,6 +7,8 @@
  * fares, no hotel names. Re-runnable — it only fills these four fields and
  * leaves everything else on the district alone.
  */
+// Loaded first: tsx does not read .env on its own, unlike next and prisma.
+import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
