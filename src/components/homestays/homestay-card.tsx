@@ -41,7 +41,7 @@ export function HomestayCard({ h, query = "", rating, saved, signedIn = false }:
         )}
       </div>
       <p className="eyebrow mt-4 text-ink-mute">{h.district} · {h.region.name}</p>
-      <h3 className="mt-2 font-display text-2xl leading-tight group-hover:text-forest-800">{h.name}</h3>
+      <h2 className="mt-2 font-display text-2xl leading-tight group-hover:text-forest-800">{h.name}</h2>
       <p className="mt-2 flex items-center gap-1.5 text-sm text-ink-soft">
         <Users className="size-4" aria-hidden /> Up to {h.maxGuests} · {h.rooms} {h.rooms === 1 ? "room" : "rooms"}
       </p>

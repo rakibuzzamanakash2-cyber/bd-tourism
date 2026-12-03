@@ -67,7 +67,7 @@ export function DashboardTabs(opts: NavOptions) {
   const pathname = usePathname();
 
   return (
-    <nav className="sticky top-16 z-30 border-b border-forest-900/10 bg-paper-warm/95 backdrop-blur-md lg:hidden">
+    <nav aria-label="Your account" className="sticky top-16 z-30 border-b border-forest-900/10 bg-paper-warm/95 backdrop-blur-md lg:hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <ul className="flex gap-2 overflow-x-auto py-1">
           {itemsFor(opts).map((item) => {
@@ -106,7 +106,7 @@ export function DashboardSidebar(opts: NavOptions) {
     <aside className="hidden lg:block">
       <div className="sticky top-32">
         <p className="eyebrow mb-4 text-forest-700">Account</p>
-        <nav>
+        <nav aria-label="Your account">
           <ul className="space-y-1">
             {itemsFor(opts).map((item) => {
               const active = isActive(pathname, item.href, item.exact);
