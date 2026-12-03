@@ -13,11 +13,12 @@
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { pinSslMode } from "../src/lib/db-url";
 import { parseBodyText } from "../src/lib/articles";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) throw new Error("DATABASE_URL is not set.");
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: pinSslMode(connectionString) }) });
 
 const articles: { slug: string; title: string; excerpt: string; districtSlug: string | null; body: string }[] = [
   {

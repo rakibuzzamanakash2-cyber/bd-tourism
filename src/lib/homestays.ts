@@ -7,7 +7,12 @@ import { formatDateRange, UNPAID_BOOKING_TTL_HOURS } from "@/lib/booking-utils";
 import { bdt, dayKey } from "@/lib/guide-shared";
 import { stayNightKeys } from "@/lib/homestay-shared";
 
-export const publicHomestayWhere: Prisma.HomestayWhereInput = { isActive: true, isListed: true, host: { role: "HOST" } };
+/** Same reasoning as publicGuideWhere: the founder may also be a host. */
+export const publicHomestayWhere: Prisma.HomestayWhereInput = {
+  isActive: true,
+  isListed: true,
+  host: { role: { in: ["HOST", "ADMIN"] } },
+};
 
 /** Booking statuses that hold a homestay's nights. */
 export const STAY_HOLDING_STATUSES = ["PAYMENT_PENDING", "PAID", "CONFIRMED", "IN_PROGRESS", "DISPUTED"] as const;

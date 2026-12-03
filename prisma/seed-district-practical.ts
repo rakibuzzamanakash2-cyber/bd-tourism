@@ -11,6 +11,7 @@
 import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { pinSslMode } from "../src/lib/db-url";
 
 type Practical = {
   slug: string;
@@ -480,7 +481,7 @@ const DISTRICTS: Practical[] = [
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) throw new Error("DATABASE_URL is not set");
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: pinSslMode(connectionString) }) });
 
 async function main() {
   let filled = 0;

@@ -61,7 +61,19 @@ export async function createGuideProfileFromApplication(userId: string): Promise
   });
 }
 
-export const publicGuideWhere: Prisma.GuideProfileWhereInput = { isActive: true, isListed: true, user: { role: "GUIDE" } };
+/**
+ * A guide the public can see.
+ *
+ * ADMIN counts as well as GUIDE: on a marketplace this small the founder is
+ * also one of the guides, and demoting the account to GUIDE to get listed
+ * would cost them the admin panel. A profile only exists if someone created
+ * one deliberately, so this lists nobody who did not ask to be listed.
+ */
+export const publicGuideWhere: Prisma.GuideProfileWhereInput = {
+  isActive: true,
+  isListed: true,
+  user: { role: { in: ["GUIDE", "ADMIN"] } },
+};
 
 // ============================================================
 // Which regions a booking visits
