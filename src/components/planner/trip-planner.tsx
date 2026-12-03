@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Minus, Plus, X } from "lucide-react";
 import { TIER_ORDER, type DayTier, type Rate, bdt, tierLabel, usd } from "@/lib/costs";
@@ -16,6 +16,8 @@ import {
   totalNights,
 } from "@/lib/trip-plan";
 import { cn } from "@/lib/utils";
+import { DistrictDetail } from "@/components/planner/district-detail";
+import type { PlaceLike } from "@/lib/itinerary";
 
 export type PlannerDistrict = {
   slug: string;
@@ -23,6 +25,10 @@ export type PlannerDistrict = {
   division: string;
   costMultiplier: number;
   permitRequired: boolean;
+  latitude: number;
+  longitude: number;
+  knownFor: string;
+  places: PlaceLike[];
 };
 
 type Props = {
@@ -46,6 +52,8 @@ export function TripPlanner({ districts, rates, serviceFeePercent, initialPlan, 
   const [travellers, setTravellers] = useState(initialTravellers);
   const [tier, setTier] = useState<DayTier>(initialTier);
   const [search, setSearch] = useState("");
+  /** The district whose places are open below the picker. */
+  const [focus, setFocus] = useState<string | null>(null);
 
   // Keep the plan in the address bar so it can be shared or survive a sign-in.
   useEffect(() => {
@@ -73,22 +81,39 @@ export function TripPlanner({ districts, rates, serviceFeePercent, initialPlan, 
     return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
   }, [districts, search]);
 
+  const focused = focus ? districts.find((d) => d.slug === focus) : undefined;
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  // The chip that opened this can be far down a long list, so bring the panel
+  // into view rather than letting it appear somewhere off screen.
+  useEffect(() => {
+    if (focus) detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [focus]);
+
   const priced = pricePlan(stops, districts, rates, { tier, travellers, serviceFeePercent });
   const needsPermit = stops.some((s) => districts.find((d) => d.slug === s.slug)?.permitRequired);
 
+  // Picking a district opens it, because "what's actually in there, and what
+  // does it cost" is the next thing anyone asks. Removing it closes it again.
   const add = (slug: string) => {
     if (full || chosen.has(slug) || nights >= MAX_TOTAL_NIGHTS) return;
     setStops([...stops, { slug, nights: 2 }]);
+    setFocus(slug);
   };
   const setNights = (slug: string, n: number) =>
     setStops(stops.map((s) => (s.slug === slug ? { ...s, nights: Math.max(1, Math.min(MAX_NIGHTS_PER_STOP, n)) } : s)));
-  const remove = (slug: string) => setStops(stops.filter((s) => s.slug !== slug));
+  const remove = (slug: string) => {
+    setStops(stops.filter((s) => s.slug !== slug));
+    setFocus((f) => (f === slug ? null : f));
+  };
 
   const bookHref = `/book/custom?plan=${encodeURIComponent(formatPlan(stops))}&people=${travellers}&level=${tier}`;
 
   return (
     <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-      <div>
+      {/* min-w-0 so a long name inside can never widen the column past the
+          viewport — a grid track is min-content wide by default. */}
+      <div className="min-w-0">
         <h2 className="font-display text-3xl">Where do you want to go?</h2>
         <p className="mt-2 text-ink-soft">
           Pick up to {MAX_STOPS} districts. You can change the nights afterwards.
@@ -104,6 +129,24 @@ export function TripPlanner({ districts, rates, serviceFeePercent, initialPlan, 
             className="w-full rounded-full border border-forest-900/15 bg-paper px-5 py-2.5 text-sm"
           />
         </label>
+
+        {focused && (
+          <div ref={detailRef} className="mt-6 scroll-mt-24">
+            <DistrictDetail
+              d={focused}
+              all={districts}
+              rates={rates}
+              tier={tier}
+              travellers={travellers}
+              serviceFeePercent={serviceFeePercent}
+              nights={stops.find((s) => s.slug === focused.slug)?.nights ?? 2}
+              chosen={chosen}
+              canAddMore={!full && nights < MAX_TOTAL_NIGHTS}
+              onAdd={add}
+              onClose={() => setFocus(null)}
+            />
+          </div>
+        )}
 
         <div className="mt-6 space-y-6">
           {byDivision.map(([division, list]) => (
@@ -138,7 +181,7 @@ export function TripPlanner({ districts, rates, serviceFeePercent, initialPlan, 
         </div>
       </div>
 
-      <div className="lg:sticky lg:top-24 lg:self-start">
+      <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
         <div className="rounded-lg border border-forest-900/10 bg-paper-warm p-6">
           <h2 className="font-display text-3xl">Your trip</h2>
 
@@ -153,8 +196,18 @@ export function TripPlanner({ districts, rates, serviceFeePercent, initialPlan, 
                   return (
                     <li key={s.slug} className="flex items-center gap-3 border-b border-forest-900/10 pb-3">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium">{d?.name ?? s.slug}</p>
-                        {line && <p className="text-xs text-ink-mute">{bdt(line.subtotal)} each</p>}
+                        <button
+                          type="button"
+                          onClick={() => setFocus(s.slug)}
+                          className="block max-w-full truncate text-left font-medium underline-offset-4 hover:underline"
+                        >
+                          {d?.name ?? s.slug}
+                        </button>
+                        {line ? (
+                          <p className="text-xs text-ink-mute">{bdt(line.subtotal)} each</p>
+                        ) : (
+                          <p className="text-xs text-ink-mute">see what&rsquo;s here</p>
+                        )}
                       </div>
                       <div className="flex items-center gap-1">
                         <button
