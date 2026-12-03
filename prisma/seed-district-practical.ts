@@ -100,6 +100,51 @@ const DISTRICTS: Practical[] = [
     moneyNotes: "Cards work in hotels, malls and chain restaurants. Keep small notes for rickshaws, CNGs and tea.",
   },
   {
+    slug: "chattogram",
+    travelTime: "Eight intercity trains a day from Dhaka; the fastest is just under 5 hours. By bus, 6 hours and up.",
+    bestMonths: "November to March. It is humid and wet the rest of the year.",
+    whereToStay: "Agrabad or the GEC area for hotels and food; the hill tracts start a couple of hours east.",
+    moneyNotes: "A full city — cards, ATMs and money changers are all easy here. Stock up before heading into the hills.",
+  },
+  {
+    slug: "rajshahi",
+    travelTime: "About 5 hours 45 minutes on the Banalata Express, the only non-stop from Dhaka. Roughly 6 to 7 by bus.",
+    bestMonths:
+      "November to February for the ruins and the riverfront. Late May to July if you have come for mangoes, which is a reason people do come.",
+    whereToStay: "Rajshahi city, which is unusually calm and walkable by Bangladeshi standards.",
+    moneyNotes: "ATMs and cards in the city. Cash for Puthia and the sites outside it.",
+  },
+  {
+    slug: "chapai-nawabganj",
+    travelTime: "The far end of the Banalata Express line, a little beyond Rajshahi — about 6 hours from Dhaka.",
+    bestMonths:
+      "November to February. Mango season runs late May into July, and this is the district the mangoes come from.",
+    whereToStay: "Rajshahi, an hour away, has far more choice than Chapai itself.",
+    moneyNotes: "Carry cash. ATMs thin out quickly outside the town.",
+  },
+  {
+    slug: "kishoreganj",
+    travelTime: "About 4 hours by train from Dhaka — three intercity services a day, roughly 135 km.",
+    bestMonths:
+      "July to September, if the haor is why you are coming: Nikli is only water in the monsoon, and the Mithamoin road runs across it. Winter is for the birds instead, not the water.",
+    whereToStay: "Kishoreganj town, or Nikli itself if you want to be on the water at dawn.",
+    moneyNotes: "Cash once you leave the town. Boats are hired and paid for in cash.",
+  },
+  {
+    slug: "cumilla",
+    travelTime: "Two to three hours by road on the Dhaka-Chattogram highway, traffic allowing, and a stop on the Chattogram train line.",
+    bestMonths: "November to February. Shalban Vihara is an open site with almost no shade.",
+    whereToStay: "Cumilla town, though plenty of people come and go in a day from Dhaka.",
+    moneyNotes: "ATMs and cards in town; cash at the sites and for rickshaws between them.",
+  },
+  {
+    slug: "mymensingh",
+    travelTime: "Around 3 to 4 hours from Dhaka by train or bus.",
+    bestMonths: "November to February. The Brahmaputra bank is the point, and it is pleasant only when it is cool.",
+    whereToStay: "Mymensingh town, on or near the river.",
+    moneyNotes: "ATMs and cards in town. Cash for the Garo hills and anywhere north of the city.",
+  },
+  {
     slug: "narayanganj",
     travelTime: "About an hour from Dhaka, traffic permitting, which it often does not.",
     bestMonths: "November to February.",
