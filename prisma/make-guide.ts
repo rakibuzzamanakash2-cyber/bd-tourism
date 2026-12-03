@@ -11,6 +11,8 @@
  * anything you have since edited in admin is left alone except the fields
  * named here.
  */
+// Loaded first: tsx does not read .env on its own, unlike next and prisma.
+import "dotenv/config";
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 
