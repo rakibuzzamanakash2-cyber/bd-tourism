@@ -23,7 +23,8 @@
     "test:watch": "vitest",
     "db:seed:articles": "tsx prisma/seed-articles.ts",
     "db:seed:districts": "tsx prisma/seed-district-practical.ts",
-    "db:publish:articles": "tsx prisma/publish-articles.ts"
+    "db:publish:articles": "tsx prisma/publish-articles.ts",
+    "db:make:guide": "tsx prisma/make-guide.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

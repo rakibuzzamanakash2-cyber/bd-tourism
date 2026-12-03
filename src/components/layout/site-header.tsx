@@ -133,7 +133,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Wordmark />
 
-        <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex xl:gap-7">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -197,7 +197,7 @@ export function SiteHeader() {
               <div className="mt-6 px-6">
                 <SearchField compact />
               </div>
-              <nav className="mt-6 flex flex-col gap-1 px-6">
+              <nav aria-label="Main" className="mt-6 flex flex-col gap-1 px-6">
                 {nav.map((item) => (
                   <Link
                     key={item.href}
